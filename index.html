@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Haya Karanouh</title>
+<meta name="claude:search" content="Personal portfolio of Haya Karanouh, a computer and communications engineering student who works on software testing and UI/UX. Visitors swing letter beads on a string, pull loose threads to fix small glitches, compare interface redesigns, press test squares in a crochet blanket and scrub a video-editor timeline. Bright yarn colours, chunky lettering, one thread running down the page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400;600;800&display=swap">
+<style>
+/* One thread holds the page together: beads, crochet, camera and timeline. Loose threads are bugs. */
+:root{color-scheme:light;--ink:#2b0d2e;--sun:#ffd02e;--pink:#ff9fcd;--red:#ff6547;--sky:#96d6ff;--milk:#fffdf8;--blue:#2f45f0;--pad:max(5vw,18px)}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--sun);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;position:relative}
+h1,h2,h3{font-family:"Bagel Fat One","Arial Rounded MT Bold",system-ui,sans-serif;font-weight:400;line-height:1;margin:0;text-wrap:balance}
+h2{font-size:clamp(46px,9vw,124px);letter-spacing:-.01em}p{margin:0;max-width:60ch}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:2px}img{display:block;width:100%;height:auto}
+section{position:relative;padding:clamp(56px,8vw,120px) var(--pad)}section>*{position:relative;z-index:2}
+.in{max-width:1240px;margin:auto}.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:start;margin-top:clamp(24px,4vw,48px)}
+.copy{display:grid;gap:16px}.copy b{font-weight:800}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 24px;border:0;border-radius:99px;background:var(--ink);color:#fff;font:800 17px Figtree,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-3px)}.btn.alt{background:#fff;color:var(--ink)}
+:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+.shot{border-radius:22px;overflow:hidden;border:5px solid var(--ink);background:var(--ink)}
+.note{font-size:14.5px}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+.page{display:none}.page.on{display:block;animation:pg .45s ease both}@keyframes pg{from{opacity:0;transform:translateY(14px)}}.back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:22px;font-weight:800;text-decoration:none;border-bottom:3px solid currentColor}
+</style></head><body>
+<style>
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:clamp(2px,1.5vw,18px);padding:10px var(--pad);background:var(--ink);color:#fff;font-weight:600}
+nav a{display:flex;align-items:center;min-height:44px;padding:0 10px;text-decoration:none;border-radius:99px}nav a:first-child{font:400 24px "Bagel Fat One",system-ui;margin-right:auto;padding-left:0}
+nav a.on{background:#fff;color:var(--ink)}
+#bugs{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 6px 0 12px;border:0;background:none;color:#fff;font:600 16px Figtree,system-ui;cursor:pointer}
+#bugs i{display:block;width:13px;height:13px;border-radius:50%;border:2px solid #fff;margin-left:-5px;transition:.4s}#bugs i.got{background:var(--c);border-color:var(--c);transform:scale(1.25)}
+#bugs span:last-child{display:flex}
+@media(max-width:640px){nav a{padding:0 9px;font-size:15px}#bugs .w{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}#bugs{padding:0 0 0 8px}}
+#panel{position:fixed;inset:70px var(--pad) auto auto;z-index:30;width:min(370px,calc(100vw - 36px));margin:0;padding:22px;border:0;border-radius:22px;background:var(--milk);color:var(--ink);box-shadow:0 0 0 5px var(--ink)}
+#panel h3{font-size:28px;margin-bottom:8px}#panel ul{list-style:none;padding:0;margin:14px 0}#panel li{padding:5px 0}#panel li.got{font-weight:800}
+#toast{position:fixed;left:50%;bottom:22px;z-index:40;translate:-50% 0;max-width:calc(100vw - 32px);width:max-content;padding:14px 22px;border-radius:20px;background:var(--ink);color:#fff;font-weight:600;transform:translateY(160%);transition:transform .45s cubic-bezier(.2,1.4,.4,1);visibility:hidden}
+#toast.up{transform:none;visibility:visible}
+</style>
+<nav aria-label="Main"><a href="#top">Haya</a><a href="#work">Work</a><a href="#about">About</a><a href="#path">Path</a><a href="#contact">Contact</a>
+</nav>
+
+
+
+<style>
+#thread{position:absolute;left:0;top:0;width:100%;z-index:1;pointer-events:none}
+.loose{position:absolute;z-index:5;width:46px;height:64px;padding:0;border:0;background:none;cursor:grab;transform-origin:50% 0;touch-action:none}
+.loose svg{display:block;width:100%;height:100%;overflow:visible;transform-origin:50% 0;animation:sway 1.8s ease-in-out infinite alternate}
+@keyframes sway{from{rotate:-9deg}to{rotate:12deg}}
+.loose.gone{transition:transform .5s,opacity .5s;transform:translateY(90px) scaleY(1.8);opacity:0;pointer-events:none}
+.bug{position:relative}
+#top{padding:0 0 clamp(40px,6vw,80px);background:var(--sun)}
+#beads{display:block;width:100%;touch-action:pan-y}
+#top .in{padding:0 var(--pad)}
+#top h1{font-size:clamp(42px,7.4vw,104px);max-width:12em}
+#top .row{display:flex;flex-wrap:wrap;gap:22px 40px;align-items:center;justify-content:space-between;margin-top:26px}
+.hint{font-weight:600}
+.crook{display:inline-block;position:relative;margin-right:34px}.crook .btn{rotate:-9deg;transition:rotate .6s cubic-bezier(.2,1.8,.4,1),transform .2s}.crook.ok .btn{rotate:0deg}.crook .loose{right:-34px;top:14px}
+</style>
+<section id="top" class="page"><canvas id="beads" role="img" aria-label="A string of beads spelling Haya. Drag the beads to swing them."></canvas>
+<div class="in"><h1>I test software and design how it feels to use.</h1>
+<div class="row"><p>I'm Haya Karanouh, a computer and communications engineering student at the American University of Beirut, graduating in June 2027. Grab a bead and swing it.</p>
+<a class="btn" href="#work">See my work</a></div></div></section>
+<style>
+#work{background:var(--ink);color:#fff;padding-block:clamp(40px,5vw,72px)}
+#work ol{list-style:none;margin:0;padding:0}#work li+li{border-top:3px dashed #ffffff50}
+#work li a{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 24px;padding:16px 0;text-decoration:none;transition:padding .3s,color .3s}
+#work li a:hover{padding-left:26px;color:var(--c)}#work strong{font:400 clamp(30px,5.4vw,68px)/1.05 "Bagel Fat One",system-ui}
+</style>
+<section id="work" class="page"><div class="in"><h2>Work</h2><p style="margin:18px 0 28px">Four projects. Open one to see it.</p><ol>
+<li><a style="--c:#ff9fcd" href="#video"><strong>Video calls that translate</strong><span>Interface redesign</span></a></li>
+<li><a style="--c:#ff6547" href="#madre"><strong>Madre Anahita</strong><span>Website for a real bakery</span></a></li>
+<li><a style="--c:#96d6ff" href="#volley"><strong>VolleyMasters</strong><span>Club management platform</span></a></li>
+<li><a style="--c:#ffd02e" href="#tests"><strong>25 tests, one blanket</strong><span>Software testing</span></a></li></ol></div></section>
+<style>
+#video{background:var(--pink)}
+.cmp{--x:50%;position:relative;touch-action:pan-y}.cmp .shot{position:relative;aspect-ratio:8/5}.cmp img{position:absolute;inset:0;height:100%;object-fit:cover}
+.cmp img+img{clip-path:inset(0 0 0 var(--x))}.cmp input{position:absolute;inset:0;z-index:3;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.cmp u{position:absolute;z-index:2;top:-14px;bottom:-14px;left:var(--x);width:6px;margin-left:-3px;background:var(--blue);border-radius:6px;pointer-events:none}
+.cmp u::after{content:"";position:absolute;top:50%;left:50%;width:58px;height:58px;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,var(--pink) 0 8px,transparent 9px),radial-gradient(circle at 32% 28%,#8d9bff 0 7px,transparent 8px),var(--blue);border:4px solid var(--ink)}
+.cmp:focus-within u::after{outline:4px solid #fff}.ends{display:flex;justify-content:space-between;font-weight:800;margin-top:14px}
+.pale{color:#ffbfe0;transition:color .6s;padding-right:52px}.pale.ok{color:inherit}.pale .loose{right:0;top:-6px}
+</style>
+<section id="video" class="page"><div class="in"><a class="back" href="#work">← All work</a><h2>Video calls that translate</h2><div class="two"><div><div class="cmp" id="cmp"><div class="shot"><img src="video-before.jpg" alt="Before: a dark control panel full of technical settings"><img src="video-after.jpg" alt="After: a light screen with a camera preview and a simple join form"></div><u></u><input id="cmpr" type="range" min="0" max="100" value="50" aria-label="Compare the old and new screens"></div><div class="ends"><span>Before</span><span>After</span></div></div>
+<div class="copy"><p>My final year project is a video calling app that translates between Arabic and English live. I'm building it in a team of four.</p><p><b>My part:</b> I redesigned the interface. The old meeting page showed every technical control at once. The new one starts with what people need: your camera, your name, your language and one button to join.</p><p>I also added meeting recording that asks for consent and sound for screen sharing, and I'm researching the translation and speech stages.</p><p>Drag the slider to compare the two versions.</p><p><a href="https://github.com/omk166/fyp-streaming">See the code</a></p></div></div></div></section>
+<style>
+#madre{background:var(--red)}#madre .two{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
+#oven{display:block;position:relative;width:100%;padding:0;cursor:pointer;aspect-ratio:8/5;transition:transform .3s}#oven:hover{transform:rotate(-1deg) scale(1.01)}
+#oven img{position:absolute;inset:0;height:100%;object-fit:cover}#oven img+img{clip-path:inset(0 0 100% 0);transition:clip-path .8s cubic-bezier(.7,0,.2,1)}#oven[aria-pressed=true] img+img{clip-path:inset(0)}
+.slip{display:inline-block;transform:translateY(.24em) rotate(24deg);transition:transform .7s cubic-bezier(.2,1.8,.4,1)}.ok .slip{transform:none}#madre h2{display:inline-block;padding-right:56px}#madre h2 .loose{right:0;bottom:-30px}
+@media(max-width:820px){#madre .two{grid-template-columns:minmax(0,1fr)}#madre .copy{order:2}}
+</style>
+<section id="madre" class="page"><div class="in"><a class="back" href="#work">← All work</a><h2>Madre Anahita</h2><div class="two">
+<div class="copy"><p>A sourdough bakery run by my friend's mom needed a website. I designed and built all of it.</p><p>The homepage is an oven. Press the door and it opens, and the racks inside are the menu.</p><p>To order, customers fill a basket and the site writes a WhatsApp message with everything in it, ready to send.</p><p><b>My part:</b> design, writing the code in HTML, CSS and JavaScript, and the preorder flow.</p><p><a href="https://github.com/haya-karanouh/madre-anahita">See the code</a></p></div>
+<div><button id="oven" class="shot" type="button" aria-pressed="false" aria-label="Open the oven"><img src="oven-closed.jpg" alt="Madre Anahita homepage drawn as a closed oven"><img src="oven-open.jpg" alt="The oven open, with racks as menu links"></button><p id="ovent" style="margin-top:14px;font-weight:800">Press the oven to open it</p></div></div></div></section>
+<style>
+#volley{background:var(--sky)}#vt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}#vt button{min-height:46px;padding:0 20px;border:4px solid var(--ink);border-radius:99px;background:none;color:inherit;font:800 16px Figtree,system-ui;cursor:pointer}#vt button[aria-pressed=true]{background:var(--ink);color:#fff}
+#vi{aspect-ratio:8/5;object-fit:cover}.serve{animation:serve .55s cubic-bezier(.2,1.2,.4,1)}@keyframes serve{from{transform:translateX(18%) rotate(3deg)}}
+</style>
+<section id="volley" class="page"><div class="in"><a class="back" href="#work">← All work</a><h2>VolleyMasters</h2><div class="two"><div><div id="vt"></div><div class="shot"><img id="vi" src="volley-court.jpg" alt="Volleyball court layout with player shirts in position"></div></div>
+<div class="copy"><p>A platform that runs a volleyball club in one place. Admins, coaches, players and parents each see their own version.</p><p>Coaches drag players onto a court to plan the lineup, mark attendance and book courts. Parents can handle payments.</p><p><b>My part:</b> backend logic, interface improvements, testing and documentation, in a team of four using GitHub and Jira.</p><p class="note">The screens show demo data.</p><p><a href="https://github.com/haya-karanouh/VolleyMasters">See the code</a></p></div></div></div></section>
+<style>
+#tests{background:var(--milk)}#quilt{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:12px;border-radius:24px;background:var(--ink)}
+#quilt button{padding:0;border:0;background:none;cursor:pointer;aspect-ratio:1;transition:transform .25s cubic-bezier(.2,1.8,.4,1),opacity .25s;border-radius:16%}#quilt svg{display:block;width:100%}
+#quilt button:hover,#quilt button.on{transform:scale(1.13) rotate(4deg);z-index:2}#quilt button.wait{opacity:.16;transform:scale(.7)}
+#tn{min-height:4.4em;font:400 clamp(24px,3vw,36px)/1.15 "Bagel Fat One",system-ui}#tests .two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+@media(max-width:820px){#tests .two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="tests" class="page"><div class="in"><a class="back" href="#work">← All work</a><h2>25 tests, one blanket</h2><div class="two"><div id="quilt"></div><div class="copy"><p id="tn" aria-live="polite">Every square is a real test I wrote. Press one.</p><button class="btn" id="run" type="button" style="justify-self:start">Run the tests</button><p>They check my part of a security incident system: a backend with nine services, built in a team of three.</p><p><b>My part:</b> user accounts and login, audit logs and notifications, with pytest and Postman tests and Docker.</p><p>I test for the awkward cases: a blank username, too many logins, a service that stops answering.</p><p><a href="https://github.com/haya-karanouh/security-incident-response">See the code</a></p></div></div></div></section>
+<style>
+#about{background:var(--sun)}#about .two{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:center}
+#vf{position:relative;aspect-ratio:4/5;max-height:620px;width:100%;border-radius:28px;background:var(--pink);overflow:hidden;cursor:crosshair}
+#vf svg{position:absolute;inset:0;width:100%;height:100%}#fo{transition:transform .25s ease-out}
+#about .copy p{font-size:clamp(19px,2vw,25px);line-height:1.4}.fix2{display:none}.ok .fix1{display:none}.ok .fix2{display:inline}
+.typo{position:relative;display:inline-block;padding-right:34px;font-weight:800}.typo .loose{right:-10px;top:4px;transform:none}.typo.ok{padding:0}.typo .loose.gone{transform:translateY(90px)}
+@media(max-width:820px){#about .two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="about" class="page"><div class="in"><h2>Half engineer, half grandma</h2><div class="two"><div><div id="vf"><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A ball of yarn with a crochet hook, seen through a camera viewfinder">
+<rect y="350" width="400" height="150" fill="#ff6547"/><ellipse cx="215" cy="392" rx="140" ry="20" fill="#c23a26"/>
+<path d="M330 330C420 380 330 440 240 430S60 420 90 470 260 480 400 470" fill="none" stroke="#2f45f0" stroke-width="9" stroke-linecap="round"/>
+<path d="M88 78 262 330" stroke="#2b0d2e" stroke-width="17" stroke-linecap="round"/><path d="M88 78c-18-26 14-44 26-22" stroke="#2b0d2e" stroke-width="13" fill="none" stroke-linecap="round"/>
+<g id="ball"><clipPath id="bc"><circle cx="205" cy="260" r="132"/></clipPath><circle cx="205" cy="260" r="132" fill="#2f45f0"/><g clip-path="url(#bc)" fill="none" stroke-width="9"><g stroke="#6577ff"><path d="M60 190Q205 90 350 200M55 225Q205 125 355 235M55 260Q205 160 355 270M60 295Q205 195 350 305"/></g><g stroke="#1c2dbb"><path d="M150 120Q300 250 180 400M185 115Q335 250 215 405M220 115Q365 250 250 400"/></g><g stroke="#96a4ff"><path d="M80 330Q190 300 220 400M75 300Q215 270 250 400M80 270Q245 240 285 390"/></g></g></g>
+<g id="fo" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M150 215v-20h20M240 195h20v20M260 305v20h-20M170 325h-20v-20"/><circle cx="205" cy="260" r="4" fill="#fff"/></g>
+<g fill="none" stroke="#fff" stroke-width="5"><path d="M30 70V30h40M330 30h40v40M370 430v40h-40M70 470H30v-40"/></g></svg></div><p class="note" style="margin-top:12px">My photo goes in this frame next.</p></div>
+<div class="copy"><p>I love photography, video editing and most things about social media.</p><p>I also have proper grandma hobbies: beading and crocheting</p><p>They have more in common with my work than you'd think. You count carefully, you notice the one stitch that's off, and you undo it before it reaches the end.</p><p>I learn fast, and I give everything my all.</p></div></div></div></section>
+<style>
+#path{background:var(--ink);color:#fff}#tl{position:relative;margin:clamp(28px,4vw,48px) 0 10px;padding:34px 0 8px;background:#431b47;border-radius:20px;overflow:hidden}
+.tr{position:relative;height:52px;margin:6px 0;background:#ffffff12}.tr button{container-type:inline-size;position:absolute;top:0;height:52px;padding:0 8px;border:0;border-radius:10px;color:var(--ink);font:800 14px Figtree,system-ui;text-align:left;white-space:nowrap;overflow:hidden;cursor:pointer}
+@container(max-width:52px){.tr button span{display:none}}#tl b{position:absolute;top:6px;font-size:14px;padding-left:8px}#ph{position:absolute;top:0;bottom:0;width:4px;margin-left:-2px;background:#fff;pointer-events:none}#ph::before{content:"";position:absolute;top:0;left:-9px;width:22px;height:22px;border-radius:50%;background:#fff}
+#tr{width:100%;height:44px;margin:0;accent-color:#ff9fcd}#jobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;list-style:none;margin:20px 0 0;padding:0}
+#jobs li{padding:18px 20px;border-radius:20px;background:#431b47;transition:background .3s,color .3s,transform .3s}#jobs li.on{background:var(--c);color:var(--ink);transform:translateY(-4px)}#jobs h3{font-size:23px;margin-bottom:4px}#jobs p{font-size:16px}
+</style>
+<section id="path" class="page"><div class="in"><h2>The edit so far</h2><p style="margin-top:18px">Scrub the timeline to see what I was doing when.</p><div id="tl"></div><input id="tr" type="range" min="0" max="23" step="0.25" value="16" aria-label="Move through my timeline"><p id="when" style="font-weight:800" aria-live="polite"></p><ul id="jobs"></ul></div></section>
+<style>
+#contact{background:var(--pink);padding-bottom:0}#contact .links{display:flex;flex-wrap:wrap;gap:16px;margin:30px 0 14px}.mail{font:400 clamp(22px,5vw,58px)/1.1 "Bagel Fat One",system-ui;overflow-wrap:anywhere;display:inline-block;margin-top:28px}
+.mir{position:relative;padding-right:44px}.mir .btn span{display:inline-block;transform:scaleX(-1);transition:transform .6s}.mir.ok .btn span{transform:none}.mir .loose{right:0;top:12px}
+#brace{display:block;width:100%;max-width:760px;margin:40px auto 0}footer{padding:18px 0 26px}
+</style>
+<section id="contact" class="page"><div class="in"><h2>Hire me, or just say hi</h2><p style="margin-top:20px">I'm looking for software testing and UI/UX roles from summer 2027.</p><a class="mail" href="mailto:hhk23@mail.aub.edu">hhk23@mail.aub.edu</a>
+<div class="links"><button class="btn" id="copy" type="button">Copy email</button><a class="btn alt" href="https://www.linkedin.com/in/haya-karanouh-532a102a7">LinkedIn</a><a class="btn alt" href="https://github.com/haya-karanouh">GitHub</a></div>
+<footer class="note">Designed and strung together by Haya Karanouh, Beirut</footer></div></section>
+<script>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const C=['#2f45f0','#ff9fcd','#ff6547','#96d6ff','#fffdf8'];
+/* Bead string */
+const cv=$('#beads'),g=cv.getContext('2d');let W,H,N=[],L=[],drag=null,raf=0,still=0,seen=true;
+const build=()=>{W=cv.clientWidth;const ph=W<700,k=ph?9.92:13.12,R=W*(ph?.86:.84)/k,s=R*.32,len=W*(ph?1.22:1.12);H=Math.round(W*(ph?.32:.235)+R+34);cv.style.height=H+'px';const d=Math.min(2,devicePixelRatio||1);cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);
+ const small=c=>({r:s,c}),big=(t,c,f)=>({r:R,c,t,f}),b=[big('H',C[0],'#fff'),small(C[2]),big('A',C[1],'#2b0d2e'),small(C[4]),big('Y',C[2],'#2b0d2e'),small(C[0]),big('A',C[4],'#2b0d2e')];if(!ph){b.unshift(small(C[1]),small(C[2]),small(C[3]));b.push(small(C[3]),small(C[1]))}
+ const bl=b.reduce((a,x)=>a+2*x.r,0),e=(len-bl)/8,z=()=>({r:0});N=[z(),z(),z(),z(),...b,z(),z(),z(),z()];L=[];for(let i=1;i<N.length;i++)L.push(N[i-1].r+N[i].r+((i<=4||i>N.length-5)?e:0));
+ N.forEach((n,i)=>{const t=i/(N.length-1);n.x=n.px=t*W;n.y=n.py=4+Math.sin(Math.PI*t)*W*(calm?.2:.02)});if(calm)for(let i=0;i<500;i++)step();wake()};
+const step=()=>{if(!N.length)return 0;const m=N.length-1;let mv=0;for(const n of N){if(n==N[0]||n==N[m]||n==drag?.n)continue;const vx=(n.x-n.px)*.985,vy=(n.y-n.py)*.985;n.px=n.x;n.py=n.y;n.x+=vx;n.y+=vy+W*.00042;mv+=Math.abs(vx)+Math.abs(vy)}
+ for(let q=0;q<26;q++){N[0].x=0;N[0].y=-2;N[m].x=W;N[m].y=-2;if(drag){drag.n.x=drag.x;drag.n.y=drag.y}for(let i=0;i<m;i++){const a=N[i],b=N[i+1],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,f=(d-L[i])/d/2;a.x+=dx*f;a.y+=dy*f;b.x-=dx*f;b.y-=dy*f}}
+ if(drag){drag.n.px=drag.n.x;drag.n.py=drag.n.y}return mv};
+const draw=()=>{g.clearRect(0,0,W,H);g.lineJoin='round';g.beginPath();N.forEach((n,i)=>i?g.lineTo(n.x,n.y):g.moveTo(n.x,n.y));g.strokeStyle='#2f45f0';g.lineWidth=5;g.stroke();
+ N.forEach((n,i)=>{if(!n.r)return;const a=N[i-1],b=N[i+1],an=Math.atan2(b.y-a.y,b.x-a.x),r=n.r-2;g.save();g.translate(n.x,n.y);g.beginPath();g.arc(0,0,r,0,7);g.fillStyle=n.c;g.fill();g.save();g.clip();g.beginPath();g.arc(0,0,r,0,7);g.arc(-r*.2,-r*.22,r*1.02,0,7,true);g.fillStyle='#2b0d2e2e';g.fill('evenodd');g.restore();g.lineWidth=Math.max(3,r*.055);g.strokeStyle='#2b0d2e';g.beginPath();g.arc(0,0,r,0,7);g.stroke();
+ g.beginPath();g.arc(0,0,r*.74,3.5,4.3);g.lineCap='round';g.lineWidth=r*.11;g.strokeStyle='#ffffffd0';g.stroke();if(n.t){g.rotate(an);g.fillStyle=n.f;g.font=`${r*1.25}px "Bagel Fat One","Arial Rounded MT Bold",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(n.t,0,r*.06)}g.restore()})};
+const loop=()=>{raf=0;const mv=step();draw();still=mv<N.length*.012&&!drag?still+1:0;if(seen&&still<40)raf=requestAnimationFrame(loop)};
+const wake=()=>{still=0;if(calm&&!drag){draw();return}if(!raf&&seen)raf=requestAnimationFrame(loop)};
+const at=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}},hit=p=>N.find(n=>n.r&&Math.hypot(n.x-p.x,n.y-p.y)<Math.max(22,n.r));
+cv.onpointerdown=e=>{const p=at(e),n=hit(p);if(n){drag={n,...p};cv.setPointerCapture(e.pointerId);wake()}};
+cv.onpointermove=e=>{const p=at(e);if(drag){drag.x=p.x;drag.y=Math.min(H-drag.n.r,Math.max(drag.n.r*.5,p.y));wake()}else{const n=hit(p);cv.style.cursor=n?'grab':'';if(n&&!calm&&e.pointerType=='mouse'){n.px-=e.movementX*.1;n.py-=e.movementY*.1;wake()}}};
+cv.addEventListener('touchstart',e=>{const r=cv.getBoundingClientRect(),t=e.touches[0];if(hit({x:t.clientX-r.left,y:t.clientY-r.top}))e.preventDefault()},{passive:false});
+cv.onpointerup=cv.onpointercancel=()=>{drag=null;wake()};
+new IntersectionObserver(([e])=>{seen=e.isIntersecting;if(seen)wake()}).observe(cv);
+let lw=0;const beadRO=new ResizeObserver(()=>{if(cv.clientWidth&&cv.clientWidth!=lw){lw=cv.clientWidth;build()}});beadRO.observe(cv);document.fonts?.load('40px "Bagel Fat One"').then(()=>{draw();wake()}).catch(()=>{});
+/* Pages: each tab is its own page, opened by its #name */
+const nl=$$('nav a').slice(1),PG={top:'top',work:'work',video:'work',madre:'work',volley:'work',tests:'work',about:'about',path:'path',contact:'contact'};
+const route=()=>{let h=location.hash.slice(1)||'top';const el=document.getElementById(h);if(!el||!el.classList.contains('page'))h='top';$$('.page').forEach(p=>p.classList.toggle('on',p.id===h));
+ nl.forEach(a=>{const on=a.hash==='#'+PG[h];a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ scrollTo({top:0,behavior:'instant'});wake()};
+addEventListener('hashchange',route);route();
+/* Projects */
+$('#cmpr').oninput=e=>$('#cmp').style.setProperty('--x',e.target.value+'%');
+$('#oven').onclick=e=>{const b=e.currentTarget,o=b.getAttribute('aria-pressed')!='true';b.setAttribute('aria-pressed',o);b.setAttribute('aria-label',o?'Close the oven':'Open the oven');$('#ovent').textContent=o?'The racks are the menu. Press to close it':'Press the oven to open it'};
+const V=[['Lineup','volley-court.jpg','Volleyball court layout with player shirts in position'],['Attendance','volley-attendance.jpg','Attendance page with session totals'],['Home','volley-home.jpg','VolleyMasters homepage']];
+$('#vt').innerHTML=V.map((v,i)=>`<button type="button" aria-pressed="${!i}">${v[0]}</button>`).join('');$$('#vt button').forEach((b,i)=>b.onclick=()=>{$$('#vt button').forEach(x=>x.setAttribute('aria-pressed',x==b));const m=$('#vi');m.src=V[i][1];m.alt=V[i][2];m.classList.remove('serve');void m.offsetWidth;m.classList.add('serve')});
+/* Blanket: names from tests/sprint2_haya */
+const T=['Login works for each account state','Login refuses broken password records','New users start as employees, with no duplicates','User errors return the right codes','Only services can look up recipients','The login limiter resets on time','Too many logins tells you when to retry','User service handles failures','Employees can edit themselves, not their role','Admins can edit and delete safely','A blank username still works with an email','Log records can be found but never changed','Log search rejects bad filters','Log errors return the right codes','Old databases keep their dates and order','Log service handles failures','Log filters work together','Marking as read is private and safe to repeat','Notifications check permissions','A missing person is not a broken service','A failing service gets cut off, then recovers','Only one retry is let through at a time','A wrong reply becomes a clear error','Notification service handles failures','Notifications can be listed, searched and deleted'];
+const pal=[['#ff9fcd','#ff6547','#ffd02e'],['#96d6ff','#2f45f0','#ff9fcd'],['#ffd02e','#ff6547','#fffdf8'],['#ff6547','#ffd02e','#2f45f0'],['#2f45f0','#96d6ff','#ffd02e']];
+$('#quilt').innerHTML=T.map((t,i)=>{const p=pal[(i*2+(i/5|0))%5];return`<button type="button" aria-label="${t}"><svg viewBox="0 0 100 100"><rect x="2" y="2" width="96" height="96" rx="14" fill="${p[0]}"/><rect x="8" y="8" width="84" height="84" rx="11" fill="none" stroke="#2b0d2e55" stroke-width="3" stroke-dasharray="6 5"/><rect x="18" y="18" width="64" height="64" rx="12" fill="${p[1]}"/><rect x="24" y="24" width="52" height="52" rx="9" fill="none" stroke="#fffdf8aa" stroke-width="3" stroke-dasharray="5 5"/><g fill="${p[2]}">${[0,45,90,135].map(a=>`<ellipse cx="50" cy="50" rx="22" ry="7.5" transform="rotate(${a} 50 50)"/>`).join('')}</g><circle cx="50" cy="50" r="7" fill="#2b0d2e"/></svg></button>`}).join('');
+const Q=$$('#quilt button'),show=i=>{Q.forEach((b,j)=>b.classList.toggle('on',j==i));$('#tn').textContent=T[i]};let running=0;
+Q.forEach((b,i)=>{b.onclick=()=>running||show(i);b.onpointerenter=e=>{if(e.pointerType=='mouse'&&!running)show(i)}});
+$('#run').onclick=()=>{if(running)return;running=1;let i=0;Q.forEach(b=>{b.classList.remove('on');b.classList.add('wait')});const go=()=>{if(i<25){Q[i].classList.remove('wait');$('#tn').textContent=T[i++];setTimeout(go,calm?0:130)}else{running=0;$('#tn').textContent='25 tests, all passing on the last run.'}};go()};
+/* Viewfinder */
+const vf=$('#vf');vf.onpointermove=e=>{const r=vf.getBoundingClientRect(),k=400/r.width;$('#fo').setAttribute('transform',`translate(${Math.max(-95,Math.min(95,(e.clientX-r.left-r.width/2)*k))} ${Math.max(-140,Math.min(140,(e.clientY-r.top-r.height/2)*k))})`)};
+/* Timeline: months from Aug 2025 */
+const J=[['Engineering degree','American University of Beirut. Computer and communications engineering, since August 2023.',0,23,'#ffd02e',0,'Degree'],['Research assistant','AUB, September 2025 to June 2026. Python and PyTorch simulations for wireless communication research.',1,11,'#96d6ff',1,'Research'],['Telecom intern','Dar Al-Handasah, June to July 2026. Researched systems across three design projects.',10,12,'#ff9fcd',2,'Dar'],['Network quality intern','Touch, July to August 2026. Drive tests comparing two mobile operators, and network performance checks.',11,13,'#ff6547',1,'Touch'],['Career Development Center','AUB, September 2026 to June 2027. Checking internship data for nearly 1,000 students and giving CV feedback.',13,22.9,'#ff9fcd',2,'Career center'],['Vice President','Engineering Student Society, since August 2025 to June 2027. Helping lead 25 officers and a society of over 600 students.',0,22.9,'#96d6ff',3,'Student society'],['Tech team assistant','AUB Yearbook, spring 2026 to fall 2026. Helping keep submissions and teams organized.',6,13,'#ff6547',4,'Yearbook'],['Head of Photography','AUB Yearbook, fall 2026 to June 2027. Leading the photography team.',13,22.9,'#ff6547',4,'Photography']];
+const pc=m=>m/23*100;$('#tl').innerHTML=`<b style="left:0">2025</b><b style="left:${pc(5)}%">2026</b><b style="left:${pc(17)}%">2027</b>`+[0,1,2,3,4].map(r=>`<div class="tr">${J.map((j,i)=>j[5]==r?`<button type="button" data-i="${i}" aria-label="${j[0]}" style="left:${pc(j[2])}%;width:calc(${pc(j[3]-j[2])}% - 3px);background:${j[4]}"><span>${j[6]}</span></button>`:'').join('')}</div>`).join('')+'<div id="ph"></div>';
+$('#jobs').innerHTML=J.map(j=>`<li style="--c:${j[4]}"><h3>${j[0]}</h3><p>${j[1]}</p></li>`).join('');const JL=$$('#jobs li'),MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const seek=v=>{$('#ph').style.left=`clamp(10px,${pc(v)}%,calc(100% - 10px))`;const m=Math.min(22,Math.floor(v))+7;$('#when').textContent=`${MN[m%12]} ${2025+(m/12|0)}`;J.forEach((j,i)=>JL[i].classList.toggle('on',v>=j[2]&&v<j[3]+(j[3]==23?1:0)))};
+$('#tr').oninput=e=>seek(+e.target.value);$$('#tl button').forEach(b=>b.onclick=()=>{const j=J[b.dataset.i],v=(j[2]+j[3])/2;$('#tr').value=v;seek(v)});seek(16);
+$('#copy').onclick=()=>{const b=$('#copy');navigator.clipboard?.writeText('hhk23@mail.aub.edu').then(()=>b.textContent='Copied!',()=>b.textContent='Copy email')};
+}</script></body></html>
