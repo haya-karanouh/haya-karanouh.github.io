@@ -58,7 +58,7 @@ nav a.on{background:#fff;color:var(--ink)}
 </style>
 <section id="top" class="page"><canvas id="beads" role="img" aria-label="A string of beads spelling Haya. Drag the beads to swing them."></canvas>
 <div class="in"><h1>I build software from end to end, from the code to how it feels to use.</h1>
-<div class="row"><p>I'm Haya Karanouh, a computer and communications engineering student at the American University of Beirut, graduating in June 2027.</p>
+<div class="row"><p>I'm Haya Karanouh, a computer and communications engineering student at the American University of Beirut, graduating in June 2027. Grab a bead and swing it.</p>
 <a class="btn" href="#work">See my work</a></div></div></section>
 <style>
 #work{background:var(--ink);color:#fff;padding-block:clamp(40px,5vw,72px)}
@@ -67,10 +67,10 @@ nav a.on{background:#fff;color:var(--ink)}
 #work li a:hover{padding-left:26px;color:var(--c)}#work strong{font:400 clamp(30px,5.4vw,68px)/1.05 "Bagel Fat One",system-ui}
 </style>
 <section id="work" class="page"><div class="in"><h2>Work</h2><p style="margin:18px 0 28px">Four projects. Open one to see it.</p><ol>
-<li><a style="--c:#ff9fcd" href="#video"><strong>Multilingual Video Confrencing App</strong><span>Final Year Project</span></a></li>
-<li><a style="--c:#ff6547" href="#madre"><strong>Madre Anahita</strong><span>Website for an online bakery</span></a></li>
+<li><a style="--c:#ff9fcd" href="#video"><strong>Video calls that translate</strong><span>Interface redesign</span></a></li>
+<li><a style="--c:#ff6547" href="#madre"><strong>Madre Anahita</strong><span>Website for a real bakery</span></a></li>
 <li><a style="--c:#96d6ff" href="#volley"><strong>VolleyMasters</strong><span>Club management platform</span></a></li>
-<li><a style="--c:#ffd02e" href="#tests"><strong>Automated test suite for an incident response system</strong><span>Software testing</span></a></li></ol></div></section>
+<li><a style="--c:#ffd02e" href="#tests"><strong>25 tests, one blanket</strong><span>Software testing</span></a></li></ol></div></section>
 <style>
 #video{background:var(--pink)}
 .cmp{--x:50%;position:relative;touch-action:pan-y}.cmp .shot{position:relative;aspect-ratio:8/5}.cmp img{position:absolute;inset:0;height:100%;object-fit:cover}
@@ -80,14 +80,8 @@ nav a.on{background:#fff;color:var(--ink)}
 .cmp:focus-within u::after{outline:4px solid #fff}.ends{display:flex;justify-content:space-between;font-weight:800;margin-top:14px}
 .pale{color:#ffbfe0;transition:color .6s;padding-right:52px}.pale.ok{color:inherit}.pale .loose{right:0;top:-6px}
 </style>
-<section id="video" class="page"><div class="in"><a class="back" href="#work">← All work</a><h2>Multilingual Video Confrencing App</h2><div class="two"><div><div class="cmp" id="cmp"><div class="shot"><img src="video-before.jpg" alt="Before: a dark control panel full of technical settings"><img src="video-after.jpg" alt="After: a light screen with a camera preview and a simple join form"></div><u></u><input id="cmpr" type="range" min="0" max="100" value="50" aria-label="Compare the old and new screens"></div><div class="ends"><span>Before</span><span>After</span></div></div>
-<div class="copy"><p>Project 77 is my final year project: a video calling app that translates speech live between Arabic and English, so two people who don't share a language can talk. Four of us built it, with Dr. Imad Moukadem as our advisor.
-
-It started with an NGO that wanted people with limited schooling, who speak only one language, to reach outside experts who teach in another. Live translation inside the call is meant to close that gap. Alongside it, we built the standard call features and used H.264 two-layer simulcast so video stays usable when people's connections differ.
-
-The translation runs in stages: speech to text, then text translation, then text to speech, so listeners hear the other person in their own language. Adam and I handle the AI side, and I own the translation and speech output stages, testing each one on data. The hard parts are scarce Arabic dialect data and cost: the app runs on a small server, and a GPU server big enough to scale transcription would cost thousands of dollars a month.</p><p><b>My part:</b> I researched competitors and studied what users need, then wrote the user stories and the features we needed. I built the basic features and designed the UI and UX around the NGO's goal: helping everyone understand the conversation. The design is meant to feel distinctive, not generic. I also added meeting recording that asks for consent, and sound for screen sharing.
-
-</p><p>I tested all the time: checking that every button and feature works, and fixing problems as soon as they appeared.</p><p>Drag the slider to compare the two versions.<p><a href="https://84-12-183-78.sslip.io/">Try the app</a></p> </p><p><a href="https://github.com/omk166/fyp-streaming">See the code</a></p></div></div></div></section>
+<section id="video" class="page"><div class="in"><a class="back" href="#work">← All work</a><h2>Video calls that translate</h2><div class="two"><div><div class="cmp" id="cmp"><div class="shot"><img src="video-before.jpg" alt="Before: a dark control panel full of technical settings"><img src="video-after.jpg" alt="After: a light screen with a camera preview and a simple join form"></div><u></u><input id="cmpr" type="range" min="0" max="100" value="50" aria-label="Compare the old and new screens"></div><div class="ends"><span>Before</span><span>After</span></div></div>
+<div class="copy"><p>Project 77 is my final year project: a video calling app that translates speech live between Arabic and English, so two people who don't share a language can talk. Four of us built it, with Dr. Imad Moukadem as our advisor.</p><p>It started with an NGO that wanted people with limited schooling, who speak only one language, to reach outside experts who teach in another. Live translation inside the call is meant to close that gap. Alongside it, we built the standard call features and used H.264 two-layer simulcast so video stays usable when people's connections differ.</p><p>The translation runs in stages: speech to text, then text translation, then text to speech, so listeners hear the other person in their own language. Adam and I handle the AI side, and I own the translation and speech output stages, testing each one on data. The hard parts are scarce Arabic dialect data and cost: the app runs on a small server, and a GPU server big enough to scale transcription would cost thousands of dollars a month.</p><p><b>My part:</b> I researched competitors and studied what users need, then wrote the user stories and the features we needed. I built the basic features and designed the UI and UX around the NGO's goal: helping everyone understand the conversation. The design is meant to feel distinctive, not generic. I also added meeting recording that asks for consent, and sound for screen sharing.</p><p>I tested all the time: checking that every button and feature works, and fixing problems as soon as they appeared.</p><p>Drag the slider to compare the two versions.</p><p><a href="https://84-12-183-78.sslip.io/">Try the app</a> · <a href="https://github.com/omk166/fyp-streaming">See the code</a></p></div></div></div></section>
 <style>
 #madre{background:var(--red)}#madre .two{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
 #oven{display:block;position:relative;width:100%;padding:0;cursor:pointer;aspect-ratio:8/5;transition:transform .3s}#oven:hover{transform:rotate(-1deg) scale(1.01)}
@@ -120,8 +114,8 @@ The translation runs in stages: speech to text, then text translation, then text
 .typo{position:relative;display:inline-block;padding-right:34px;font-weight:800}.typo .loose{right:-10px;top:4px;transform:none}.typo.ok{padding:0}.typo .loose.gone{transform:translateY(90px)}
 @media(max-width:820px){#about .two{grid-template-columns:minmax(0,1fr)}}
 </style>
-<div id="vf"><img src="haya.jpg" alt="Haya Karanouh" style="width:100%;height:100%;object-fit:cover"></div>
-<div class="copy"><p>I'm a creative person who likes learning many hobbies, and I pick new ones up fast.</p><p> Photography, video editing and most things about social media are my favorites. I also love beading and crocheting.</p><p>They have more in common with my engineering than you'd think. You count carefully, you notice the one stitch that's off, and you undo it before it reaches the end.</p><p>I learn fast, and I give everything my all.</p><p>I learn fast, and I give everything my all.</p></div></div></div></section>
+<section id="about" class="page"><div class="in"><h2>Creative, curious, always learning</h2><div class="two"><div><div id="vf"><img src="haya.jpg" alt="Haya Karanouh" style="width:100%;height:100%;object-fit:cover"></div></div>
+<div class="copy"><p>I'm a creative person who likes learning many hobbies, and I pick new ones up fast.</p><p>Photography, video editing and most things about social media are my favorites. I also love beading and crocheting.</p><p>They have more in common with my engineering than you'd think. You count carefully, you notice the one stitch that's off, and you undo it before it reaches the end.</p><p>I learn fast, and I give everything my all.</p></div></div></div></section>
 <style>
 #path{background:var(--ink);color:#fff}#tl{position:relative;margin:clamp(28px,4vw,48px) 0 10px;padding:34px 0 8px;background:#431b47;border-radius:20px;overflow:hidden}
 .tr{position:relative;height:52px;margin:6px 0;background:#ffffff12}.tr button{container-type:inline-size;position:absolute;top:0;height:52px;padding:0 8px;border:0;border-radius:10px;color:var(--ink);font:800 14px Figtree,system-ui;text-align:left;white-space:nowrap;overflow:hidden;cursor:pointer}
